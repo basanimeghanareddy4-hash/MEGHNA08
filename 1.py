@@ -25,17 +25,4 @@ param_grid = {
     'min_samples_leaf': [1, 2, 3]
 }
 
-grid = GridSearchCV(dt, param_grid, cv=5)
-grid.fit(X_train, y_train)
 
-# Best model
-best_model = grid.best_estimator_
-
-# Predictions
-y_pred = best_model.predict(X_test)
-
-# Accuracy
-accuracy = accuracy_score(y_test, y_pred)
-
-print("Best Parameters:", grid.best_params_)
-print("Accuracy:", accuracy)
